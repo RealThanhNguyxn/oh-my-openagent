@@ -59,6 +59,7 @@ type BridgeRun = {
 // files (an earlier codemode load), which hides the bridge from a listen hook armed later.
 async function bridgeRun(scenario: "ac1" | "ac3"): Promise<BridgeRun> {
   const run = await runFixtureScript(BRIDGE_RUN, scenario, PRINT_RUN_BOUND_MS)
+  for (const line of run.stderr.split("\n")) if (line.startsWith("DIAG ")) console.error(`[${scenario}] ${line}`)
   if (run.exit !== 0) throw new Error(`bridge run ${scenario} did not exit cleanly (${run.exit}): ${run.stderr}`)
   return JSON.parse(run.stdout) as BridgeRun
 }

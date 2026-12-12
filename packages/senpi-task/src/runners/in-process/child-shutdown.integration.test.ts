@@ -81,6 +81,15 @@ describe("in-process child teardown shuts down its extensions (#9413)", () => {
     PRINT_RUN_BOUND_MS + 30_000,
   )
 
+  test.each(Array.from({ length: 20 }, (_, i) => i + 1))(
+    "#16604 diag repeat %i/20: AC1 bridge count across repeated runs",
+    async () => {
+      const run = await bridgeRun("ac1")
+      expect(run).toEqual({ bridges: 1, stillListening: 0, stillOpen: 0 })
+    },
+    PRINT_RUN_BOUND_MS + 30_000,
+  )
+
   test.each(["succeeds", "fails"] as const)(
     "#9413 AC2: a print run that delegates one in-process task to a child that %s exits with code 0 within the bound",
     async (turn) => {
